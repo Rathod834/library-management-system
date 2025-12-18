@@ -50,7 +50,7 @@
     npm i express
     npm i nodemon --save-dev
 
-    npm run dev
+    npm run dev --> start the applications
 
     To restore node_modules and package-lock.json --> npm i/npm install
 
