@@ -1,24 +1,29 @@
-const express = require('express');
+const express = require("express");
+
+const userRouters = require("./routes/users");
+const booksRouters = require("./routes/books");
 
 const app = express();
-
 const PORT = 8081;
 
 app.use(express.json());
- 
-app.get("/", (req,res) => {
+
+app.get("/", (req, res) => {
     res.status(200).json({
         message: "Home Page :-)"
-    })
-})
+    });
+});
 
-// app.all('*', (req,res) => {
-//     res.status(500).json({
-//         message: "Not Built Yet"
-//     })
-// })
+app.use("/users", userRouters);
+app.use("/books", booksRouters);
 
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "Route Not Found"
+    });
+});
 
 app.listen(PORT, () => {
-    console.log(`Server is up and running on http://localhost:${PORT}`);
-})
+    console.log(`Server running at http://localhost:${PORT}`);
+});
